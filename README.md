@@ -88,12 +88,3 @@ To apply the theme in Power BI: **View > Themes > Browse for themes**, then sele
 ## Key Insights
 
 <Add your findings here, for example top artists, listening peaks by hour, or genre shifts over time.>
-
-## Roadmap
-
-- [ ] Ingest streaming history
-- [ ] Enrich with Spotify API metadata
-- [ ] Build the data model (star schema)
-- [ ] Design the colour scheme and theme
-- [ ] Build the report pages
-- [ ] Automate data refresh
