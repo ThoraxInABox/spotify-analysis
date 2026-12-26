@@ -44,7 +44,7 @@ Hence, field names and data types may be inconsistent.
 
 
 | **Field Name** | **Data Type** | **Description** | **Example** | **Comment** | **Data Type Change?** | 
-| --- | --- | --- | --- | --- | 
+| --- | --- | --- | --- | --- | --- | 
 | Track URI | String | A Spotify URI, uniquely identifying the track | “spotify:track:<base-62 string>” | | |
 | ISRC | String | A unique 12-character alphanumeric code used to identify a specific sound recording | USRC17607839 | | |
 | Track Name | String | This field is the name of the track | Pas de Dialogue | | |
