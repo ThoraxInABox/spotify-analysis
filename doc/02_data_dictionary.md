@@ -38,7 +38,7 @@ Hence, field names and data types may be inconsistent.
 
 ## Metadata Files
 
-| **Folder Name** | **File Type** | 
+| **Folder Name** | **File Type** | **Source** | 
 | --- | --- | --- | 
 |  [Playlist Name] | .csv | Exportify |
 

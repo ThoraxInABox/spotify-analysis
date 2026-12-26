@@ -17,6 +17,8 @@
 
 | **Mapping ID** | **Source Column** | **Source Type** | **Target Column** | **Target Type** | **Transformation Rule** |
 | --- | --- | --- | --- | --- | ---| 
+| --- | --- | --- | --- | --- | ---| 
+
 
 
 ## Transformation Log
