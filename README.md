@@ -1,89 +1,33 @@
-# Spotify-analysis
+## Purpose
 
-An analysis of my personal Spotify data, 
-shown in an interactive Power BI report 
-with a custom colour scheme. 
-
-## Goals
-
-- Find out what, when and how much I listen to music
-- Spot trends in artists, genres, audio and audio features (energy, danceability, mood)
-- Design a custom colour scheme and apply it as a Power BI theme
-- Practice version-controlled BI development with Power BI Project (PBIP) files.
-
-## Data Sources
-
-| Source | Description |
-| --- | --- |
-| Spotify Extended Streaming History | Full listening history (JSON) |
-| Spotify Web API | Track metadata, artist genres and audio features |
-
-> Raw data is not committed to this repository because it contains personal listening history.
+The purpose is to analyze Spotify streaming history and Exportify audio features using version-controlled Power BI Project (PBIP) report.
 
 ## Repository Structure
 
-    spotify-music-analysis/
-    ├── data/
-    │   ├── raw/            # Spotify export files (git-ignored)
-    │   └── processed/      # Cleaned datasets (git-ignored)
-    ├── src/
-    │   ├── extract.py      # Parse export files and call the Spotify API
-    │   └── transform.py    # Clean and model the data
-    ├── notebooks/          # Exploratory analysis
-    ├── powerbi/            # Power BI report in PBIP format
-    ├── theme/
-    │   ├── spotify_theme.json   # Power BI theme
-    │   └── palette.png          # Colour scheme preview
-    ├── docs/               # Data model diagrams and notes
-    ├── .env.example        # Template for API credentials
-    ├── requirements.txt
-    └── README.md
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.10+
-- Power BI Desktop (with PBIP preview enabled)
-- A Spotify Developer account for API access
-
-### Setup
-
-1. Clone the repository:
-
-       git clone https://github.com/<your-username>/spotify-music-analysis.git
-       cd spotify-music-analysis
-
-2. Install dependencies:
-
-       pip install -r requirements.txt
-
-3. Copy `.env.example` to `.env` and add your Spotify API credentials:
-
-       SPOTIFY_CLIENT_ID=<your-client-id>
-       SPOTIFY_CLIENT_SECRET=<your-client-secret>
-
-4. Put your Spotify export JSON files in `data/raw/`.
-
-5. Run the pipeline:
-
-       python src/extract.py
-       python src/transform.py
-
-6. Open `powerbi/SpotifyAnalysis.pbip` in Power BI Desktop and refresh the data.
-
-## Colour Scheme
-
-| Role | Colour | Hex |
-| --- | --- | --- |
-| Primary | Spotify Green | `#1DB954` |
-| Background | Dark | `#191414` |
-| Accent 1 | <name> | `<hex>` |
-| Accent 2 | <name> | `<hex>` |
-| Text | White | `#FFFFFF` |
-
-To apply the theme in Power BI: **View > Themes > Browse for themes**, then select `theme/spotify_theme.json`.
-
-## Key Insights
-
-<Add your findings here, for example top artists, listening peaks by hour, or genre shifts over time.>
+- [`data/`](data/) — Local data storage for raw exports, cleaned datasets, and sample files
+  - [`processed/`](data/processed/) — Cleaned and transformed datasets ready for staging or analysis *(git-ignored)*
+  - [`raw/`](data/raw/) — Unmodified Spotify Extended Streaming History JSONs and Exportify CSV exports *(git-ignored)*
+  - [`sample/`](data/sample/) — Anonymized sample data (`sample_streams.csv`) committed for testing and schema reference
+- [`doc/`](doc/) — [Folder description]
+  - [`guides/`](doc/guides/) 
+    - [`commands.md`](doc/guides/commands.md) — Step-by-step PowerShell command reference organized by project phase e.g., setup, environment, Git, and data processing
+    - [`commit_message_conventions.md`](doc/guides/commit_message_conventions.md) — Git commit prefix rules and formatting syntax 
+    - [`databricks_connection.md`](doc/guides/databricks-connection.md) — Databricks wrapper
+    - [`technical_reference.md`](doc/guides/technical_reference.md) — Architectural rationale and troubleshooting guide explaining the logic behind each tool, file, command, and workflow decision
+  - [`01_architecture.md`](doc/01_architecture.md) — High-level data flow diagram, schema overview, Native SQL transformation rules, and PBIP conventions
+  - [`02_data_dictionary.md`](doc/02_data_dictionary.md) 
+  - [`03_source_to_target_mapping.md`](doc/03_source_to_target_mapping.md) 
+  - [`04_data_model.md`](doc/04_data_model.md) 
+  - [`theme.md`](doc/theme.md)
+- [`notebooks/`](notebooks/) — Collection of SQL codes
+  - [`dim_date.sql`](notebooks/dim_date.sql) 
+- [`powerbi/`](powerbi/) — Holds the PBIP
+  - [`documentation/`](powerbi/documentation/)
+- [`src/`](src/) — Reusable Python scripts for configuration, API authentication, and data extraction/transformation
+  - [`config.py`](src/config.py) — Central configuration module loading environment variables and file paths from `.env`
+  - [`test_connection.py`](src/test_connection.py) — Diagnostic script verifying Spotify API OAuth authentication and connectivity
+- [`theme/`](theme/) — [Folder description]
+  - [`spotify_theme.json`](theme/spotify_theme.json) — .json theme file to use in PBI
+- [`.env.example`](.env.example) — Template listing required environment variables (API credentials and data paths) without exposing secrets
+- [`.gitignore`](.gitignore) — Git exclusion rules preventing personal data, `.env`, `.venv`, and Power BI cache files from being committed
+- [`requirements.txt`](requirements.txt) — Python package dependencies required to run the scripts and notebooks
