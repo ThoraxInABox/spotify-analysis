@@ -68,8 +68,6 @@
 | MAP-38 | `N/A` | `N/A` | `dim_country.region` | `String` | **Reference (Seed):** Geographic region or continent (e.g., `"Europe"`, `"North America"`) for BI grouping |
 
 
-## Transformation Log
-
 ## Transformation & Decision Log
 
 | **Date** | **Version** | **Scope / Mapping ID** | **Change / Decision Description** |
