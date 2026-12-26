@@ -72,4 +72,4 @@
 
 | **Date** | **Version** | **Scope / Mapping ID** | **Change / Decision Description** |
 | --- | --- | --- | --- |
-| *EXAMPLE* | v1.0 | `MAP-`, `MAP-` | *EXAMPLE* Excluded podcast episodes (`spotify_episode_uri`) to keep `fact_streams` strictly focused on music tracks |
+| *EXAMPLE* | v1.0 | `MAP-`, `MAP-` | *EXAMPLE* Excluded podcast episodes (`spotify_episode_uri`) to keep `fact_streams` strictly focused on music tracks. |

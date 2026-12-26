@@ -1,11 +1,11 @@
 # Data Dictionary
 
-The tables below are based on **raw** data.
-Hence, field names and data types may be inconsistent.  
+The tables below are based on **raw** data, except seeds.
+Hence, field names and data types may be inconsistent.
 
 ---
 
-## Spotify Extended Streaming History
+## Spotify Extended Streaming History (fact_streams)
 
 | **Folder Name** | **File Type** | **Source** |
 | --- | --- | --- |
@@ -36,7 +36,10 @@ Hence, field names and data types may be inconsistent.
 | offline_timestamp | | This field is a timestamp of when offline mode was used, if used | |
 | incognito_mode | Boolean | This field indicates whether the track was played during a private session | TRUE |
 
+
 ## Metadata Files
+
+### Exportify (dim_tracks)
 
 | **Folder Name** | **File Type** | **Source** | 
 | --- | --- | --- | 
@@ -70,3 +73,45 @@ Hence, field names and data types may be inconsistent.
 | Valence | String | Measures the musical positiveness conveyed by a track | 0.688 | Higher values indicate more positive, cheerful, or euphoric music, while lower values indicate more negative or melancholic music |
 | Tempo | String | Represents the estimated overall speed or pace of a track | 105.915 | Measured in beats per minute (BPM) |
 | Time Signature | Whole number | Estimated number of beats per measure in a track | 4 | A value of 4 typically represents a 4/4 time signature |
+
+
+## Seeds
+
+### Calendar Dimension (`dim_date`)
+
+| **Table / File Name** | **Generation Method** | **Source** |
+| --- | --- | --- |
+| dim_date | SQL Seed / Generated | Manual / Derived |
+
+
+| **Field Name** | **Data Type** | **Description** | **Example** | **Comment** |
+| --- | --- | --- | --- | --- |
+| date_key | Whole number | Primary key representing the date in YYYYMMDD integer format | 20261230 | Joins to `fact_streams.date_key` |
+| full_date | Date | Continuous calendar date covering the full streaming history range | 2026-12-30 | Marked as Date Table in Power BI semantic model |
+| year | Whole number | Four-digit calendar year | 2026 | |
+| quarter | Whole number | Calendar quarter number | 4 | Range: 1–4 |
+| quarter_name | String | Formatted calendar quarter label | Q4 | |
+| month | Whole number | Calendar month number | 12 | Range: 1–12 |
+| month_name | String | Full name of the calendar month | December | Sorted by `month` column |
+| month_short | String | Three-letter abbreviated month name | Dec | Sorted by `month` column |
+| year_month | String | Year and zero-padded month for chronological trend axes | 2026-12 | |
+| week_of_year | Whole number | ISO week number within the calendar year | 53 | Range: 1–53 |
+| day_of_month | Whole number | Day number within the month | 30 | Range: 1–31 |
+| day_of_week | Whole number | Numeric day of the week (ISO standard: Monday = 1, Sunday = 7) | 3 | Used to sort `day_name` |
+| day_name | String | Full name of the day of the week | Wednesday | Sorted by `day_of_week` column |
+| is_weekend | Boolean | Indicates whether the date falls on a Saturday or Sunday | FALSE | TRUE = weekend; FALSE = weekday |
+
+
+### Country Reference (`dim_country`)
+
+| **Table / File Name** | **File Type** | **Source** |
+| --- | --- | --- |
+| dim_country | .csv / SQL Seed | ISO-3166 Reference (Seed) |
+
+
+| **Field Name** | **Data Type** | **Description** | **Example** | **Comment** |
+| --- | --- | --- | --- | --- |
+| country_code | String | Two-letter ISO-3166-1 alpha-2 country code | SE | Primary Key; joins to `fact_streams.country_code` |
+| country_name | String | Standard English name of the country | Sweden | |
+| region | String | Geographic continent or macro-region | Europe | Used for high-level geographic grouping in BI visuals |
+| sub_region | String | Specific geographic sub-region | Northern Europe | Optional; helpful for regional drill-downs |
