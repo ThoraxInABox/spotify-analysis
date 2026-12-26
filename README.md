@@ -1,4 +1,3 @@
-%md
 # Spotify-analysis
 
 An analysis of my personal Spotify data, 
