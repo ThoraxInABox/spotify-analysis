@@ -16,7 +16,7 @@
 | TM003 | Exportify | Playlist Details | `dim_genres` | Normalized (Extracted) | Extracts, splits (by comma), trims, and deduplicates unique music genres into a standalone lookup table |
 | TM004 | Exportify | Playlist Details | `bridge_track_genres` | Normalized (Junction) | Resolves the many-to-many relationship between tracks (`dim_tracks`) and genres (`dim_genres`) |
 | TM005 | N/A | N/A | `dim_date` | Generated (Seed) | Manually generated calendar dimension table covering the full date range of the streaming history |
-| TM006 | N/A *(or Spotify)* | N/A *(or Spotify Extended Streaming History)* | `dim_country` | Reference (Seed) | Standard ISO-3166 country lookup table providing full country names and geographic regions for `fact_streams.country_code` |
+| TM006 | **TBA** | **TBA** | `dim_country` | Reference (Seed) | Standard ISO-3166 country lookup table providing full country names and geographic regions for `fact_streams.country_code` |
 
 
 ## Column Mapping 
@@ -68,10 +68,8 @@
 | MAP-38 | `N/A` | `N/A` | `dim_country.region` | `String` | **Reference (Seed):** Geographic region or continent (e.g., `"Europe"`, `"North America"`) for BI grouping |
 
 
-## Transformation Log
-
 ## Transformation & Decision Log
 
 | **Date** | **Version** | **Scope / Mapping ID** | **Change / Decision Description** |
 | --- | --- | --- | --- |
-| *EXAMPLE* | v1.0 | `MAP-`, `MAP-` | *EXAMPLE* Excluded podcast episodes (`spotify_episode_uri`) to keep `fact_streams` strictly focused on music tracks |
+| *EXAMPLE* | v1.0 | `MAP-`, `MAP-` | *EXAMPLE* Excluded podcast episodes (`spotify_episode_uri`) to keep `fact_streams` strictly focused on music tracks. |
