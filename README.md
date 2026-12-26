@@ -1,5 +1,3 @@
-# Spotify Music Analysis
-
 ## Purpose
 
 The purpose is to analyze Spotify streaming history and Exportify audio features using version-controlled Power BI Project (PBIP) report.
