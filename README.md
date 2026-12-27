@@ -6,11 +6,10 @@ The purpose is to analyze Spotify streaming history and Exportify audio features
 
 ## Repository Structure
 
-- [`data/`](data/) — Local data storage for raw exports, cleaned datasets, and sample files
-  - [`processed/`](data/processed/) — Cleaned and transformed datasets ready for staging or analysis *(git-ignored)*
-  - [`raw/`](data/raw/) — Unmodified Spotify Extended Streaming History JSONs and Exportify CSV exports *(git-ignored)*
-  - [`sample/`](data/sample/) — Anonymized sample data (`sample_streams.csv`) committed for testing and schema reference
-- [`doc/`](doc/) — [Folder description]
+- [`data/`](data/) — Data storage for reference data and sample files
+  - [`reference/`](data/reference/) — Folder dedicated to lookup data
+  - [`sample/`](data/sample/) — Anonymized sample data committed for testing and schema reference
+- [`doc/`](doc/) — Folder containing project documentation
   - [`guides/`](doc/guides/) 
     - [`commands.md`](doc/guides/commands.md) — Step-by-step PowerShell command reference organized by project phase e.g., setup, environment, Git, and data processing
     - [`commit_message_conventions.md`](doc/guides/commit_message_conventions.md) — Git commit prefix rules and formatting syntax 
