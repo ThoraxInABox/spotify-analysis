@@ -7,6 +7,7 @@
 | **Python** | Data ingestion, cleaning, transformation, and validation | https://www.python.org/downloads/ |
 | *uv* | Python package and virtual environment management | https://docs.astral.sh/uv/getting-started/installation/#installation-methods |
 | **JupyterLab** | Interactive data exploration and development | https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html
+| *Ruff* | Formatting tool to keep code neat in Jupyter Lab | https://docs.astral.sh/ruff/ |
 | **PowerShell** | Command-line automation, navigation, and quick commands | https://devblogs.microsoft.com/scripting/table-of-basic-powershell-commands/ (pwd, ls, cd, cd .., etc.)|
 | **DuckDB** | SQL Database for staging and querying cleaned datasets | https://duckdb.org/docs/2.0/installation?platform=windows&environment=python |
 | **Power BI Desktop** | Data modeling, Native SQL, DAX measures, and visualization | https://www.microsoft.com/ |
