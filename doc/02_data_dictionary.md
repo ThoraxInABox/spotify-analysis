@@ -77,12 +77,33 @@ Hence, field names and data types may be inconsistent.
 
 ## Seeds
 
+### Country Reference (`dim_country`)
+
+| **Table / File Name** | **File Type** | **Source** |
+| --- | --- | --- |
+| ISO-3166 | .csv | ISO-3166 Reference |
+
+
+| **Field Name** | **Data Type** | **Description** | **Example** | 
+| --- | --- | --- | --- | --- |
+| name | String | Official or commonly used country or territory name | Angola |
+| alpha-2 | String | Two-letter country code defined by ISO 3166-1 | AO |
+| alpha-3 | String | Three-letter country code defined by ISO 3166-1 | AGO |
+| country-code | Whole number | Three-digit numeric country or territory code defined by ISO 3166-1 | 24 |
+| iso_3166-2 | String | Country-level prefix used in ISO 3166-2 subdivision codes | ISO 3166-2:AO |
+| region | String | Geographic region assigned to the country or territory according to UN M49 | Africa |
+| sub-region | String | Geographic subregion assigned to the country or territory according to UN M49 | Sub-Saharan Africa |
+| intermediate-region | String | Intermediate geographic region assigned according to UN M49 | Middle Africa |
+| region-code | Whole number | Three-digit UN M49 code identifying the geographic region | 2 |
+| sub-region-code | Whole number | Three-digit UN M49 code identifying the geographic subregion | 202 |
+| intermediate-region-code | Whole number | Three-digit UN M49 code identifying the intermediate geographic region | 17 |
+
+
 ### Calendar Dimension (`dim_date`)
 
 | **Table / File Name** | **Generation Method** | **Source** |
 | --- | --- | --- |
 | dim_date | SQL Seed / Generated | Manual / Derived |
-
 
 | **Field Name** | **Data Type** | **Description** | **Example** | **Comment** |
 | --- | --- | --- | --- | --- |
@@ -102,16 +123,3 @@ Hence, field names and data types may be inconsistent.
 | is_weekend | Boolean | Indicates whether the date falls on a Saturday or Sunday | FALSE | TRUE = weekend; FALSE = weekday |
 
 
-### Country Reference (`dim_country`)
-
-| **Table / File Name** | **File Type** | **Source** |
-| --- | --- | --- |
-| dim_country | .csv / SQL Seed | ISO-3166 Reference (Seed) |
-
-
-| **Field Name** | **Data Type** | **Description** | **Example** | **Comment** |
-| --- | --- | --- | --- | --- |
-| country_code | String | Two-letter ISO-3166-1 alpha-2 country code | SE | Primary Key; joins to `fact_streams.country_code` |
-| country_name | String | Standard English name of the country | Sweden | |
-| region | String | Geographic continent or macro-region | Europe | Used for high-level geographic grouping in BI visuals |
-| sub_region | String | Specific geographic sub-region | Northern Europe | Optional; helpful for regional drill-downs |
