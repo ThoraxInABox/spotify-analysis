@@ -85,7 +85,7 @@ Hence, field names and data types may be inconsistent.
 
 
 | **Field Name** | **Data Type** | **Description** | **Example** | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | 
 | name | String | Official or commonly used country or territory name | Angola |
 | alpha-2 | String | Two-letter country code defined by ISO 3166-1 | AO |
 | alpha-3 | String | Three-letter country code defined by ISO 3166-1 | AGO |
